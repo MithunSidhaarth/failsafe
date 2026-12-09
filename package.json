@@ -1,0 +1,10 @@
+{
+  "name": "failsafe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A trust-and-fallback layer for a smart city's actuators. Secure the city's hands, not just its data.",
+  "scripts": {
+    "start": "cd backend && npm install && npm start"
+  },
+  "workspaces": ["backend"]
+}
