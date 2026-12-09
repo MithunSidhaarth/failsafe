@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Failsafe — Smart-City Command Security Simulator</title>
+<meta name="claude:search" content="Failsafe is an interactive simulator of smart-city actuator security for stormwater sluice gates. It runs two cities side by side — a baseline and a Failsafe-guarded one — on the same stream of forged commands, replays and link outages, and shows unsafe-actuation-seconds diverging live. You press buttons to inject attacks and a monsoon surge and watch the guarded city stay safe. A control-room dashboard for a hackathon project on IoT command authentication and graceful degradation."/>
+<link rel="stylesheet" href="./style.css"/>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <span class="logo">Fail<span class="dot">safe</span></span>
+      <span class="tag">command-security simulator · stormwater sluice gates</span>
+    </div>
+    <div class="spacer"></div>
+    <span class="tick" id="tick">t+0s</span>
+    <div class="speeds">
+      <button data-speed="1">1×</button>
+      <button data-speed="2" class="on">2×</button>
+      <button data-speed="5">5×</button>
+    </div>
+    <button class="btn" id="play">❚❚ Pause</button>
+  </div>
+
+  <div class="main">
+    <section class="city base">
+      <h2>Baseline city</h2>
+      <div class="sub">obeys any command that arrives · no offline auth · freezes when isolated</div>
+      <div class="grid" id="grid-base"></div>
+    </section>
+    <section class="city fail">
+      <h2>Failsafe city</h2>
+      <div class="sub">Guard: HMAC command auth · freshness · physics-safe envelope</div>
+      <div class="grid" id="grid-fail"></div>
+    </section>
+
+    <aside class="rail">
+      <div class="metric base"><div class="lab">Baseline · unsafe-actuation-seconds</div><div class="big" id="m-base">0</div></div>
+      <div class="metric fail"><div class="lab">Failsafe · unsafe-actuation-seconds</div><div class="big" id="m-fail">0</div></div>
+      <div class="red"><b id="m-red">0%</b><span>fewer unsafe-seconds<br/>under the same attacks</span></div>
+      <div class="stats">
+        <div class="stat atk"><div class="v" id="s-forged">0</div><div class="k">Forged</div></div>
+        <div class="stat atk"><div class="v" id="s-replay">0</div><div class="k">Replayed</div></div>
+        <div class="stat block"><div class="v" id="s-blocked">0</div><div class="k">Blocked</div></div>
+        <div class="stat"><div class="v" id="s-honored">0</div><div class="k">Honored</div></div>
+      </div>
+      <div class="box">
+        <div class="hd"><span>Black box — signed event log</span><span class="teal">live</span></div>
+        <div id="log"></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="bottom">
+    <span class="lbl">Attack</span>
+    <div class="grp">
+      <button class="atkbtn" id="forge">Inject forged “open”</button>
+      <button class="atkbtn" id="replay">Replay old command</button>
+      <button class="atkbtn" id="outage">Zone outage</button>
+      <button class="atkbtn" id="storm">Monsoon surge</button>
+    </div>
+    <button class="btn" id="reset">↻ New city</button>
+    <div class="legend">
+      <span><i class="s"></i>safe</span>
+      <span><i class="e"></i>safe envelope</span>
+      <span><i class="u"></i>unsafe</span>
+    </div>
+  </div>
+</div>
+<script src="../shared/engine.js"></script>
+<script src="./console.js"></script>
+</body>
+</html>
